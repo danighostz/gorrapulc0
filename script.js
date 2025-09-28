@@ -421,7 +421,15 @@ function initEventListeners() {
     // Modal de carrito
     document.querySelectorAll('.close-modal')[1].addEventListener('click', closeModals);
     document.querySelector('.continue-shopping').addEventListener('click', closeModals);
-    document.querySelector('.checkout-btn').addEventListener('click', checkout);
+    
+    // ✅ CORREGIDO: Solo una función checkout
+    document.querySelector('.checkout-btn').addEventListener('click', function() {
+        if (cart.length === 0) {
+            alert('Tu carrito está vacío');
+            return;
+        }
+        checkout();
+    });
     
     // Modal de login
     document.querySelectorAll('.close-modal')[2].addEventListener('click', closeModals);
@@ -837,18 +845,18 @@ function closeModals() {
     loginModal.style.display = 'none';
 }
 
-// Procesar pago
+// ✅ CORREGIDO: Solo una función checkout
 function checkout() {
     if (cart.length === 0) {
         alert('Tu carrito está vacío');
         return;
     }
     
-    alert('¡Gracias por tu compra! Serás redirigido a la página de pago.');
-    // En una implementación real, aquí redirigiríamos a la pasarela de pago
-    cart = [];
-    updateCartCount();
-    closeModals();
+    // Guardar carrito en localStorage para la página de pago
+    localStorage.setItem('gorrasPulcoCart', JSON.stringify(cart));
+    
+    // Redirigir a la página de pago
+    window.location.href = 'pago.html';
 }
 
 // Manejar login
@@ -893,37 +901,6 @@ function handleRegister(e) {
     }
 }
 
-// Agregar estilos CSS para las animaciones
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes slideIn {
-        from { transform: translateX(100%); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
-    }
-    
-    @keyframes slideOut {
-        from { transform: translateX(0); opacity: 1; }
-        to { transform: translateX(100%); opacity: 0; }
-    }
-    
-    .category-link.active {
-        background-color: rgba(255,255,255,0.2);
-    }
-    
-    .no-products, .empty-cart {
-        text-align: center;
-        grid-column: 1 / -1;
-        padding: 40px;
-        font-size: 18px;
-        color: var(--gray);
-    }
-    
-    .cart-item-total {
-        font-weight: bold;
-        color: var(--primary);
-        align-self: flex-start;
-    }
-`;
 // Inicializar FAQ cuando la página cargue
 document.addEventListener('DOMContentLoaded', function() {
     initFAQ();
@@ -962,5 +939,37 @@ function initFAQ() {
         });
     });
 }
-document.head.appendChild(style);
 
+// Agregar estilos CSS para las animaciones
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+    
+    .category-link.active {
+        background-color: rgba(255,255,255,0.2);
+    }
+    
+    .no-products, .empty-cart {
+        text-align: center;
+        grid-column: 1 / -1;
+        padding: 40px;
+        font-size: 18px;
+        color: var(--gray);
+    }
+    
+    .cart-item-total {
+        font-weight: bold;
+        color: var(--primary);
+        align-self: flex-start;
+    }
+`;
+
+document.head.appendChild(style);

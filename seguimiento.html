@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Pedido - GorrasPulco</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barra de ofertas -->
+    <div class="top-bar">
+        <p>¡Gracias por tu compra! Tu pedido está en proceso</p>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="img/logo.png" alt="GorrasPulco Logo">
+                <h1>GorrasPulco</h1>
+            </div>
+            
+            <div class="user-actions">
+                <a href="index.html">
+                    <i class="fas fa-home"></i>
+                    <span>Inicio</span>
+                </a>
+                <a href="#" id="new-order-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Nueva Compra</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Página de seguimiento -->
+    <main class="tracking-container">
+        <div class="tracking-content">
+            <div class="order-header">
+                <h1>¡Pedido Confirmado!</h1>
+                <p class="order-number">Número de pedido: <span id="order-id">GP-2025-001</span></p>
+                <p class="order-date">Fecha: <span id="order-date"></span></p>
+            </div>
+
+            <!-- Información del pedido -->
+            <div class="order-info-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-box"></i> Resumen del Pedido</h3>
+                    <div class="order-items-list" id="tracking-order-items">
+                        <!-- Los productos se cargarán dinámicamente -->
+                    </div>
+                    <div class="order-total">
+                        <strong>Total: <span id="tracking-total">$0.00 MXN</span></strong>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-shipping-fast"></i> Información de Envío</h3>
+                    <div class="shipping-details">
+                        <p><strong>Dirección:</strong> <span id="tracking-address"></span></p>
+                        <p><strong>Método de envío:</strong> Estándar (3-5 días hábiles)</p>
+                        <p><strong>Paquetería:</strong> Estafeta México</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fas fa-user"></i> Información de Contacto</h3>
+                    <div class="contact-details">
+                        <p><strong>Nombre:</strong> <span id="tracking-name"></span></p>
+                        <p><strong>Teléfono:</strong> <span id="tracking-phone"></span></p>
+                        <p><strong>Email:</strong> <span id="tracking-email"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progreso del envío -->
+            <div class="tracking-progress">
+                <h2>Seguimiento del Envío</h2>
+                
+                <div class="progress-timeline">
+                    <div class="timeline-step completed">
+                        <div class="step-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Pedido Confirmado</h4>
+                            <p>Tu pedido ha sido recibido y confirmado</p>
+                            <span class="step-time" id="step-1-time"></span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step active">
+                        <div class="step-icon">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>En Proceso</h4>
+                            <p>Estamos preparando tu pedido para el envío</p>
+                            <span class="step-time" id="step-2-time"></span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="step-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>En Camino</h4>
+                            <p>Tu paquete ha sido enviado y está en camino</p>
+                            <span class="step-time" id="step-3-time"></span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="step-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>En Reparto</h4>
+                            <p>El paquete está siendo entregado en tu zona</p>
+                            <span class="step-time" id="step-4-time"></span>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="step-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Entregado</h4>
+                            <p>¡Tu pedido ha sido entregado!</p>
+                            <span class="step-time" id="step-5-time"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contador de tiempo de entrega -->
+            <div class="delivery-counter">
+                <h2>Tiempo Estimado de Entrega</h2>
+                <div class="counter-grid">
+                    <div class="counter-item">
+                        <div class="counter-number" id="days">00</div>
+                        <div class="counter-label">Días</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" id="hours">00</div>
+                        <div class="counter-label">Horas</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" id="minutes">00</div>
+                        <div class="counter-label">Minutos</div>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" id="seconds">00</div>
+                        <div class="counter-label">Segundos</div>
+                    </div>
+                </div>
+                <p class="estimated-date">Fecha estimada de entrega: <strong id="estimated-delivery-date"></strong></p>
+            </div>
+
+            <!-- Información adicional -->
+            <div class="additional-info">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-question-circle"></i>
+                        <h4>¿Necesitas ayuda?</h4>
+                        <p>Contáctanos por WhatsApp para cualquier duda sobre tu pedido</p>
+                        <a href="https://wa.me/5217441371570" class="whatsapp-help-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-box"></i>
+                        <h4>Información del Paquete</h4>
+                        <p><strong>Número de guía:</strong> <span id="tracking-number">EST-2025-001-001</span></p>
+                        <p><strong>Peso estimado:</strong> 0.5 kg</p>
+                        <p><strong>Dimensiones:</strong> 20x15x10 cm</p>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="fas fa-sync-alt"></i>
+                        <h4>Seguimiento Automático</h4>
+                        <p>Esta página se actualizará automáticamente con el estado de tu pedido</p>
+                        <div class="auto-refresh">
+                            <i class="fas fa-sync"></i>
+                            <span>Actualizando cada 30 segundos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="window.print()">
+                    <i class="fas fa-print"></i> Imprimir Comprobante
+                </button>
+                <button class="btn-primary" id="track-package-btn">
+                    <i class="fas fa-external-link-alt"></i> Rastrear en Paquetería
+                </button>
+                <button class="btn-secondary" onclick="location.href='index.html'">
+                    <i class="fas fa-shopping-cart"></i> Seguir Comprando
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Botón de WhatsApp -->
+    <a href="https://wa.me/5217441371570" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>GorrasPulco</h3>
+                <p>Tu tienda de gorras en Acapulco, Guerrero. Ofrecemos la mejor selección de gorras para hombre, mujer y unisex.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html">Hombre</a></li>
+                    <li><a href="index.html">Mujer</a></li>
+                    <li><a href="index.html">Unisex</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Acapulco, Guerrero, México</p>
+                <p><i class="fas fa-phone"></i> +52 7441371570</p>
+                <p><i class="fas fa-envelope"></i> info@gorraspulco.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=61581077473929"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/gorraspulco/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/gorraspulco"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.tiktok.com/@gorraspulco"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 GorrasPulco. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="seguimiento.js"></script>
+</body>
+</html>
